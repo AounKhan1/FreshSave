@@ -12,7 +12,7 @@ function makePool() {
   const pool = new Pool({
     connectionString: url,
     max: process.env.VERCEL ? 3 : 10,
-    ssl: isLocal ? undefined : { rejectUnauthorized: false },
+    ssl: isLocal ? undefined : { rejectUnauthorized: true },
     // Raw SQL in the app uses unqualified table names; resolve them to the freshsave schema first.
     options: "-c search_path=freshsave,public",
   });
