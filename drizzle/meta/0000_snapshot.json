@@ -1,12 +1,12 @@
 {
-  "id": "7aa268ea-37fe-4fe3-bd09-aeab933c378e",
+  "id": "6c805de0-3f6a-4670-9a5b-6bea31a68812",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.bakeries": {
+    "freshsave.bakeries": {
       "name": "bakeries",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -107,7 +107,7 @@
         "status": {
           "name": "status",
           "type": "bakery_status",
-          "typeSchema": "public",
+          "typeSchema": "freshsave",
           "primaryKey": false,
           "notNull": true,
           "default": "'pending'"
@@ -170,6 +170,7 @@
           "name": "bakeries_owner_id_users_id_fk",
           "tableFrom": "bakeries",
           "tableTo": "users",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "owner_id"
           ],
@@ -186,9 +187,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.categories": {
+    "freshsave.categories": {
       "name": "categories",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -247,9 +248,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.favourites": {
+    "freshsave.favourites": {
       "name": "favourites",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "user_id": {
           "name": "user_id",
@@ -277,6 +278,7 @@
           "name": "favourites_user_id_users_id_fk",
           "tableFrom": "favourites",
           "tableTo": "users",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "user_id"
           ],
@@ -290,6 +292,7 @@
           "name": "favourites_product_id_products_id_fk",
           "tableFrom": "favourites",
           "tableTo": "products",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "product_id"
           ],
@@ -314,9 +317,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.images": {
+    "freshsave.images": {
       "name": "images",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -356,6 +359,7 @@
           "name": "images_owner_id_users_id_fk",
           "tableFrom": "images",
           "tableTo": "users",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "owner_id"
           ],
@@ -372,9 +376,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.order_items": {
+    "freshsave.order_items": {
       "name": "order_items",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -447,6 +451,7 @@
           "name": "order_items_order_id_orders_id_fk",
           "tableFrom": "order_items",
           "tableTo": "orders",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "order_id"
           ],
@@ -460,6 +465,7 @@
           "name": "order_items_product_id_products_id_fk",
           "tableFrom": "order_items",
           "tableTo": "products",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "product_id"
           ],
@@ -476,9 +482,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.orders": {
+    "freshsave.orders": {
       "name": "orders",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -507,7 +513,7 @@
         "status": {
           "name": "status",
           "type": "order_status",
-          "typeSchema": "public",
+          "typeSchema": "freshsave",
           "primaryKey": false,
           "notNull": true,
           "default": "'pending'"
@@ -515,14 +521,14 @@
         "payment_method": {
           "name": "payment_method",
           "type": "payment_method",
-          "typeSchema": "public",
+          "typeSchema": "freshsave",
           "primaryKey": false,
           "notNull": true
         },
         "payment_status": {
           "name": "payment_status",
           "type": "payment_status",
-          "typeSchema": "public",
+          "typeSchema": "freshsave",
           "primaryKey": false,
           "notNull": true,
           "default": "'unpaid'"
@@ -649,6 +655,7 @@
           "name": "orders_customer_id_users_id_fk",
           "tableFrom": "orders",
           "tableTo": "users",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "customer_id"
           ],
@@ -662,6 +669,7 @@
           "name": "orders_bakery_id_bakeries_id_fk",
           "tableFrom": "orders",
           "tableTo": "bakeries",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "bakery_id"
           ],
@@ -678,9 +686,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.products": {
+    "freshsave.products": {
       "name": "products",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -746,7 +754,7 @@
         "status": {
           "name": "status",
           "type": "product_status",
-          "typeSchema": "public",
+          "typeSchema": "freshsave",
           "primaryKey": false,
           "notNull": true,
           "default": "'active'"
@@ -832,6 +840,7 @@
           "name": "products_bakery_id_bakeries_id_fk",
           "tableFrom": "products",
           "tableTo": "bakeries",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "bakery_id"
           ],
@@ -845,6 +854,7 @@
           "name": "products_category_id_categories_id_fk",
           "tableFrom": "products",
           "tableTo": "categories",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "category_id"
           ],
@@ -861,9 +871,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.sessions": {
+    "freshsave.sessions": {
       "name": "sessions",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -906,6 +916,7 @@
           "name": "sessions_user_id_users_id_fk",
           "tableFrom": "sessions",
           "tableTo": "users",
+          "schemaTo": "freshsave",
           "columnsFrom": [
             "user_id"
           ],
@@ -922,9 +933,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.settings": {
+    "freshsave.settings": {
       "name": "settings",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "key": {
           "name": "key",
@@ -954,9 +965,9 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.users": {
+    "freshsave.users": {
       "name": "users",
-      "schema": "",
+      "schema": "freshsave",
       "columns": {
         "id": {
           "name": "id",
@@ -997,7 +1008,7 @@
         "role": {
           "name": "role",
           "type": "role",
-          "typeSchema": "public",
+          "typeSchema": "freshsave",
           "primaryKey": false,
           "notNull": true,
           "default": "'customer'"
@@ -1005,7 +1016,7 @@
         "status": {
           "name": "status",
           "type": "user_status",
-          "typeSchema": "public",
+          "typeSchema": "freshsave",
           "primaryKey": false,
           "notNull": true,
           "default": "'active'"
@@ -1044,9 +1055,9 @@
     }
   },
   "enums": {
-    "public.bakery_status": {
+    "freshsave.bakery_status": {
       "name": "bakery_status",
-      "schema": "public",
+      "schema": "freshsave",
       "values": [
         "pending",
         "approved",
@@ -1054,9 +1065,9 @@
         "suspended"
       ]
     },
-    "public.order_status": {
+    "freshsave.order_status": {
       "name": "order_status",
-      "schema": "public",
+      "schema": "freshsave",
       "values": [
         "pending",
         "confirmed",
@@ -1065,51 +1076,53 @@
         "cancelled"
       ]
     },
-    "public.payment_method": {
+    "freshsave.payment_method": {
       "name": "payment_method",
-      "schema": "public",
+      "schema": "freshsave",
       "values": [
         "cash",
         "card"
       ]
     },
-    "public.payment_status": {
+    "freshsave.payment_status": {
       "name": "payment_status",
-      "schema": "public",
+      "schema": "freshsave",
       "values": [
         "unpaid",
         "paid",
         "refunded"
       ]
     },
-    "public.product_status": {
+    "freshsave.product_status": {
       "name": "product_status",
-      "schema": "public",
+      "schema": "freshsave",
       "values": [
         "active",
         "hidden",
         "removed"
       ]
     },
-    "public.role": {
+    "freshsave.role": {
       "name": "role",
-      "schema": "public",
+      "schema": "freshsave",
       "values": [
         "customer",
         "bakery",
         "admin"
       ]
     },
-    "public.user_status": {
+    "freshsave.user_status": {
       "name": "user_status",
-      "schema": "public",
+      "schema": "freshsave",
       "values": [
         "active",
         "suspended"
       ]
     }
   },
-  "schemas": {},
+  "schemas": {
+    "freshsave": "freshsave"
+  },
   "sequences": {},
   "roles": {},
   "policies": {},

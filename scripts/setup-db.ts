@@ -9,11 +9,11 @@ import { users } from "../src/db/schema";
 import { seedDatabase } from "../src/db/seed";
 
 async function main() {
-  if (!process.env.DATABASE_URL && !process.env.POSTGRES_URL) {
+  if (!process.env.DATABASE_URL_UNPOOLED && !process.env.DATABASE_URL && !process.env.POSTGRES_URL) {
     console.warn("[setup-db] DATABASE_URL is not set; skipping database setup.");
     return;
   }
-  const existing = await db.execute<{ t: string | null }>(sql`select to_regclass('public.users')::text as t`);
+  const existing = await db.execute<{ t: string | null }>(sql`select to_regclass('freshsave.users')::text as t`);
   const hasTables = !!existing.rows[0]?.t;
   const hasMigrations = !!(await db.execute<{ t: string | null }>(sql`select to_regclass('drizzle.__drizzle_migrations')::text as t`)).rows[0]?.t;
   if (!hasTables || hasMigrations) {
